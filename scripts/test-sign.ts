@@ -1,0 +1,17 @@
+import { v2 as cloudinary } from "cloudinary";
+import { env } from "../src/lib/env";
+
+cloudinary.config({
+  cloud_name: env.CLOUDINARY_CLOUD_NAME,
+  api_key: env.CLOUDINARY_API_KEY,
+  api_secret: env.CLOUDINARY_API_SECRET,
+  secure: true,
+});
+
+const signedUrl = cloudinary.url("some-uuid.pdf", {
+  resource_type: "image",
+  sign_url: true,
+  flags: "attachment",
+});
+
+console.log("Signed URL:", signedUrl);
