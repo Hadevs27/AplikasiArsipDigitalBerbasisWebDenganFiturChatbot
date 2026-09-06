@@ -125,8 +125,8 @@ DeepSeek OpenAI-compatible API.
 
 Nomor default:
 
-- Pimpinan: `081291804882`
-- Petugas Arsip: `085776210995`
+- Pimpinan: `08******`
+- Petugas Arsip: `08*****`
 
 Jika `FONNTE_TOKEN` kosong, SIPADU tidak memakai pihak ketiga. Sistem mencatat
 notifikasi ke `notification_logs` dan mengembalikan tautan `wa.me` berisi pesan
