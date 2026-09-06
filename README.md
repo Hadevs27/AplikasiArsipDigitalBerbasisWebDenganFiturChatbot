@@ -44,7 +44,7 @@ Untuk production, gunakan `BETTER_AUTH_SECRET` acak minimal 32 karakter dan ubah
 npm install
 npm run dev
 ```
-
+`
 Buka `http://localhost:3000`.
 
 Untuk build production:

@@ -72,10 +72,10 @@ export async function getActiveFallbackChain(): Promise<FallbackChain> {
     if (instance) chainInstances.push(instance);
   }
 
-  const envApiKey = env.DEEPSEEK_API_KEY || env.FALLBACK_API_KEY;
+  const envApiKey = env.DEEPSEEK_API_KEY;
   if (envApiKey) {
-    const envEndpoint = env.DEEPSEEK_BASE_URL || env.FALLBACK_BASE_URL || "https://api.deepseek.com";
-    const envModel = env.DEEPSEEK_MODEL || env.FALLBACK_MODEL || "deepseek-chat";
+    const envEndpoint = env.DEEPSEEK_BASE_URL || "https://api.deepseek.com";
+    const envModel = env.DEEPSEEK_MODEL || "deepseek-chat";
     const hasSameEnvProvider = chainData.some((provider) => {
       const endpoint =
         provider.endpoint ||

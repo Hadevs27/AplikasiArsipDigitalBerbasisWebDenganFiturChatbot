@@ -12,19 +12,16 @@ const optionalEnv = z.preprocess(emptyToUndefined, z.string().min(1).optional())
 const serverEnvSchema = z.object({
   DATABASE_URL: requiredEnv,
   BETTER_AUTH_SECRET: requiredEnv,
-  BETTER_AUTH_URL: z.preprocess(emptyToUndefined, z.string().url()),
+  BETTER_AUTH_URL: z.preprocess(emptyToUndefined, z.string().url().optional()),
   ENCRYPTION_SECRET: requiredEnv,
-  CLOUDINARY_CLOUD_NAME: requiredEnv,
-  CLOUDINARY_API_KEY: requiredEnv,
-  CLOUDINARY_API_SECRET: requiredEnv,
+  CLOUDINARY_CLOUD_NAME: optionalEnv,
+  CLOUDINARY_API_KEY: optionalEnv,
+  CLOUDINARY_API_SECRET: optionalEnv,
   GEMINI_API_KEY: optionalEnv,
   GEMINI_MODEL: optionalEnv,
   DEEPSEEK_API_KEY: optionalEnv,
   DEEPSEEK_BASE_URL: optionalEnv,
   DEEPSEEK_MODEL: optionalEnv,
-  FALLBACK_API_KEY: optionalEnv,
-  FALLBACK_BASE_URL: optionalEnv,
-  FALLBACK_MODEL: optionalEnv,
 });
 
 export const env = serverEnvSchema.parse({
@@ -40,7 +37,4 @@ export const env = serverEnvSchema.parse({
   DEEPSEEK_API_KEY: process.env.DEEPSEEK_API_KEY,
   DEEPSEEK_BASE_URL: process.env.DEEPSEEK_BASE_URL,
   DEEPSEEK_MODEL: process.env.DEEPSEEK_MODEL,
-  FALLBACK_API_KEY: process.env.FALLBACK_API_KEY,
-  FALLBACK_BASE_URL: process.env.FALLBACK_BASE_URL,
-  FALLBACK_MODEL: process.env.FALLBACK_MODEL,
 });
